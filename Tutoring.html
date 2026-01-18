@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutoring Advertisement</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .ad-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      max-width: 500px;
+      padding: 30px;
+      text-align: center;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .ad-card h1 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .ad-card h2 {
+      color: #16a085;
+      margin-bottom: 20px;
+    }
+
+    .ad-card p {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .ad-card .highlight {
+      font-weight: bold;
+      color: #e74c3c;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      background: #3498db;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 18px;
+      transition: background 0.3s ease;
+    }
+
+    .contact-btn:hover {
+      background: #2980b9;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="ad-card">
+    <h1>📘 Tutoring Services</h1>
+    <h2>Mathematics & Physical Science</h2>
+    <p>Helping learners from <span class="highlight">Grade 10 to Grade 12</span> excel in their studies.</p>
+    <p>Clear explanations, exam preparation, and personalized support to boost your marks!</p>
+    <a href="0835209010" class="contact-btn">Contact Me</a>
+    <a href="mailto:skokuhle55@gmail.com" class="contact-btn">Email
+       Me</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Business Hours & Rescheduling</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 40px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    table {
+      width: 70%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    .closed {
+      color: red;
+      font-weight: bold;
+    }
+    form {
+      width: 50%;
+      margin: 30px auto;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>Business Hours</h1>
+  <table id="scheduleTable">
+    <tr>
+      <th>Day</th>
+      <th>Opening Time</th>
+      <th>Closing Time</th>
+    </tr>
+    <tr><td>Monday</td><td>09:00 AM</td><td>06:00 PM</td></tr>
+    <tr><td>Tuesday</td><td>09:00 AM</td><td>06:00 PM</td></tr>
+    <tr><td>Wednesday</td><td>09:00 AM</td><td>06:00 PM</td></tr>
+    <tr><td>Thursday</td><td>09:00 AM</td><td>06:00 PM</td></tr>
+    <tr><td>Friday</td><td>09:00 AM</td><td>06:00 PM</td></tr>
+    <tr><td>Saturday</td><td>10:00 AM</td><td>04:00 PM</td></tr>
+    <tr><td>Sunday</td><td colspan="2" class="closed">Closed</td></tr>
+  </table>
+
+  <form id="rescheduleForm">
+    <h2>Request Reschedule</h2>
+    <label for="day">Select Day:</label>
+    <select id="day" required>
+      <option value="">--Choose a day--</option>
+      <option>Monday</option>
+      <option>Tuesday</option>
+      <option>Wednesday</option>
+      <option>Thursday</option>
+      <option>Friday</option>
+      <option>Saturday</option>
+      <option>Sunday</option>
+    </select>
+
+    <label for="open">New Opening Time:</label>
+    <input type="time" id="open">
+
+    <label for="close">New Closing Time:</label>
+    <input type="time" id="close">
+
+    <button type="submit">Update Schedule</button>
+  </form>
+
+  <script>
+    document.getElementById('rescheduleForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const day = document.getElementById('day').value;
+      const open = document.getElementById('open').value;
+      const close = document.getElementById('close').value;
+
+      const rows = document.querySelectorAll('#scheduleTable tr');
+      rows.forEach(row => {
+        if (row.cells[0] && row.cells[0].innerText === day) {
+          if (day === "Sunday" && (!open || !close)) {
+            row.cells[1].innerText = "";
+            row.cells[1].colSpan = 2;
+            row.cells[1].className = "closed";
+            row.cells[1].innerText = "Closed";
+          } else {
+            row.innerHTML = `<td>${day}</td><td>${open}</td><td>${close}</td>`;
+          }
+        }
+      });
+      alert(`Schedule updated for ${day}!`);
+    });
+  </script>
+</body>
+</html>
